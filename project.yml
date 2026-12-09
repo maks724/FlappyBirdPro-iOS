@@ -1,0 +1,22 @@
+name: FlappyBirdPro
+options:
+  bundleIdPrefix: com.flappybirdpro
+targets:
+  FlappyBirdPro:
+    type: application
+    platform: iOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: FlappyBirdPro
+        excludes:
+          - Info.plist
+          - icon.png
+    resources:
+      - FlappyBirdPro/icon.png
+    settings:
+      base:
+        INFOPLIST_FILE: FlappyBirdPro/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.flappybirdpro.game
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        CODE_SIGNING_ALLOWED: "NO"
