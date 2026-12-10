@@ -1,0 +1,44 @@
+workflows:
+  ios-workflow:
+    name: Build FlappyBirdPro IPA
+    instance_type: mac_mini_m2
+    scripts:
+      - name: Install XcodeGen
+        script: brew install xcodegen
+      - name: Generate Project and Icons
+        script: |
+          cp icon.png FlappyBirdPro/icon.png
+          mkdir -p FlappyBirdPro/Assets.xcassets/AppIcon.appiconset
+          sips -z 1024 1024 FlappyBirdPro/icon.png --out FlappyBirdPro/Assets.xcassets/AppIcon.appiconset/icon_1024.png
+          cat << 'EOF' > FlappyBirdPro/Assets.xcassets/AppIcon.appiconset/Contents.json
+          {
+            "images" : [
+              {
+                "filename" : "icon_1024.png",
+                "idiom" : "universal",
+                "platform" : "ios",
+                "size" : "1024x1024"
+              }
+            ],
+            "info" : {
+              "author" : "xcode",
+              "version" : 1
+            }
+          }
+          EOF
+          xcodegen generate
+      - name: Build Unsigned IPA
+        script: |
+          xcodebuild -project FlappyBirdPro.xcodeproj \
+            -scheme FlappyBirdPro \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/FlappyBirdPro.app Payload/
+          zip -r FlappyBirdPro.ipa Payload
+    artifacts:
+      - FlappyBirdPro.ipa
