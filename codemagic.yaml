@@ -1,7 +1,6 @@
 workflows:
   ios-workflow:
     name: Build FlappyBirdPro IPA
-    instance_type: mac_mini_m2
     scripts:
       - name: Install XcodeGen
         script: brew install xcodegen
